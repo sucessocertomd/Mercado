@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo - Mercado do Bairro</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page-admin">
+
+  <!-- Login Section -->
+  <section class="admin-login section" style="min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div class="container" style="max-width: 480px;">
+      <div class="admin-card" style="text-align: center;">
+        <div style="font-size: var(--texto-5xl); margin-bottom: var(--espaco-4);">🔐</div>
+        <h2>Painel Administrativo</h2>
+        <p style="margin-bottom: var(--espaco-6);">Acesso restrito aos administradores do Mercado do Bairro</p>
+
+        <form class="form-login login-form">
+          <div class="form-group">
+            <label class="form-label" for="senha">Senha de Acesso</label>
+            <input type="password" id="senha" name="senha" class="form-input" placeholder="Digite sua senha" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">🔓 Entrar</button>
+        </form>
+
+        <p style="margin-top: var(--espaco-4); font-size: var(--texto-sm); color: var(--cor-texto-claro);">
+          🔑 Senha padrão: <code style="background: var(--cor-fundo); padding: var(--espaco-1) var(--espaco-2); border-radius: var(--raio-sm);">admin123</code>
+        </p>
+
+        <a href="index.html" class="btn btn-ghost btn-full mt-4">← Voltar ao Site</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Painel Administrativo -->
+  <div class="admin-painel hidden">
+
+    <!-- Admin Header -->
+    <div class="admin-header">
+      <div class="container admin-header-inner">
+        <h1>🔐 Painel Administrativo</h1>
+        <nav class="admin-nav">
+          <button class="admin-nav-btn active" data-section="dashboard">📊 Dashboard</button>
+          <button class="admin-nav-btn" data-section="produtos">📦 Produtos</button>
+          <button class="admin-nav-btn" data-section="config">⚙️ Configurações</button>
+          <button class="admin-nav-btn" onclick="logout()">🚪 Sair</button>
+        </nav>
+      </div>
+    </div>
+
+    <main class="main admin-content">
+      <div class="container">
+
+        <!-- Dashboard -->
+        <section id="admin-dashboard" class="admin-section active">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3>📊 Estatísticas</h3>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-6);">
+              <div style="background: var(--cor-fundo); padding: var(--espaco-6); border-radius: var(--raio-lg); text-align: center;">
+                <div style="font-size: var(--texto-3xl); margin-bottom: var(--espaco-2);">📦</div>
+                <div class="stat-total" style="font-size: var(--texto-3xl); font-weight: bold; color: var(--cor-primaria);">0</div>
+                <div style="color: var(--cor-texto-claro); font-size: var(--texto-sm);">Total de Produtos</div>
+              </div>
+              <div style="background: var(--cor-fundo); padding: var(--espaco-6); border-radius: var(--raio-lg); text-align: center;">
+                <div style="font-size: var(--texto-3xl); margin-bottom: var(--espaco-2);">✅</div>
+                <div class="stat-ativos" style="font-size: var(--texto-3xl); font-weight: bold; color: var(--cor-sucesso);">0</div>
+                <div style="color: var(--cor-texto-claro); font-size: var(--texto-sm);">Produtos Ativos</div>
+              </div>
+              <div style="background: var(--cor-fundo); padding: var(--espaco-6); border-radius: var(--raio-lg); text-align: center;">
+                <div style="font-size: var(--texto-3xl); margin-bottom: var(--espaco-2);">🔥</div>
+                <div class="stat-ofertas" style="font-size: var(--texto-3xl); font-weight: bold; color: var(--cor-destaque);">0</div>
+                <div style="color: var(--cor-texto-claro); font-size: var(--texto-sm);">Em Oferta</div>
+              </div>
+              <div style="background: var(--cor-fundo); padding: var(--espaco-6); border-radius: var(--raio-lg); text-align: center;">
+                <div style="font-size: var(--texto-3xl); margin-bottom: var(--espaco-2);">🏷️</div>
+                <div class="stat-categorias" style="font-size: var(--texto-3xl); font-weight: bold; color: var(--cor-info);">0</div>
+                <div style="color: var(--cor-texto-claro); font-size: var(--texto-sm);">Categorias</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3>💾 Backup de Dados</h3>
+            </div>
+            <div style="display: flex; gap: var(--espaco-4); flex-wrap: wrap;">
+              <button class="btn btn-primary" onclick="exportarDadosAdmin()">
+                📥 Exportar Backup (JSON)
+              </button>
+              <button class="btn btn-secondary" onclick="importarDadosAdmin()">
+                📤 Importar Backup
+              </button>
+            </div>
+            <p style="margin-top: var(--espaco-4); font-size: var(--texto-sm); color: var(--cor-texto-claro);">
+              ℹ️ Exporte seus dados regularmente para fazer backup. O arquivo JSON pode ser importado posteriormente.
+            </p>
+          </div>
+        </section>
+
+        <!-- Produtos -->
+        <section id="admin-produtos" class="admin-section">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3>📦 Gerenciar Produtos</h3>
+              <button class="btn btn-primary" onclick="abrirModalProduto()">
+                ➕ Adicionar Produto
+              </button>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Imagem</th>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Promoção</th>
+                    <th>Status</th>
+                    <th>Oferta</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody class="admin-produtos-tbody">
+                  <!-- Preenchido via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Configurações -->
+        <section id="admin-config" class="admin-section">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3>⚙️ Informações do Mercado</h3>
+            </div>
+            <p style="color: var(--cor-texto-claro); margin-bottom: var(--espaco-4);">
+              ℹ️ Para alterar as informações do mercado, edite o arquivo <code>data/produtos.json</code> diretamente.
+            </p>
+            <div style="background: var(--cor-fundo); padding: var(--espaco-6); border-radius: var(--raio-lg);">
+              <h4 style="margin-bottom: var(--espaco-4);">Dados Atuais:</h4>
+              <div id="admin-config-dados" style="display: grid; gap: var(--espaco-3); font-size: var(--texto-sm);">
+                <!-- Preenchido via JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Produto -->
+  <div class="modal-overlay">
+    <div class="modal-content" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3>➕ Novo Produto</h3>
+        <button class="modal-close" onclick="document.querySelector('.modal-overlay').classList.remove('active')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form class="form-produto">
+          <div class="form-group">
+            <label class="form-label" for="prod-nome">Nome do Produto *</label>
+            <input type="text" id="prod-nome" name="nome" class="form-input" placeholder="Ex: Arroz Branco 5kg" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prod-categoria">Categoria *</label>
+            <select id="prod-categoria" name="categoria" class="form-select" required>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4);">
+            <div class="form-group">
+              <label class="form-label" for="prod-preco">Preço Normal *</label>
+              <input type="text" id="prod-preco" name="preco" class="form-input" placeholder="0,00" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-preco-promo">Preço Promocional</label>
+              <input type="text" id="prod-preco-promo" name="precoPromocional" class="form-input" placeholder="0,00">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prod-descricao">Descrição</label>
+            <textarea id="prod-descricao" name="descricao" class="form-textarea" placeholder="Descrição do produto..."></textarea>
+          </div>
+
+          <div style="display: flex; gap: var(--espaco-6); flex-wrap: wrap;">
+            <label style="display: flex; align-items: center; gap: var(--espaco-2); cursor: pointer;">
+              <input type="checkbox" name="disponivel" checked>
+              <span>Disponível para venda</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: var(--espaco-2); cursor: pointer;">
+              <input type="checkbox" name="emOferta">
+              <span>Em oferta</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: var(--espaco-2); cursor: pointer;">
+              <input type="checkbox" name="destaque">
+              <span>Destaque na página inicial</span>
+            </label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-cancelar">Cancelar</button>
+        <button class="btn btn-primary" onclick="document.querySelector('.form-produto').dispatchEvent(new Event('submit'))">💾 Salvar Produto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" style="margin-top: auto;">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 Mercado do Bairro - Painel Administrativo</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+
+</body>
+</html>

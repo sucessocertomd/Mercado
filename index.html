@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado do Bairro - Tudo o que você precisa, perto de você!</title>
+  <meta name="description" content="Mercado do Bairro - Seu mini mercado de confiança. Produtos frescos, preços justos e entrega rápida.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mercado do Bairro">
+  <meta property="og:description" content="Tudo o que você precisa, perto de você!">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Mercado do Bairro",
+    "description": "Mini mercado com produtos frescos e entrega rápida",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua das Flores, 123",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "postalCode": "01000-000"
+    },
+    "telephone": "+551133334444",
+    "openingHours": "Mo-Sa 07:00-21:00, Su 08:00-14:00",
+    "priceRange": "$$"
+  }
+  </script>
+</head>
+<body class="page-home">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🛒</div>
+        <span class="logo-text">Mercado<span>doBairro</span></span>
+      </a>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+      </div>
+
+      <nav class="nav-desktop">
+        <a href="index.html" class="nav-link active">🏠 Início</a>
+        <a href="produtos.html" class="nav-link">📦 Produtos</a>
+        <a href="ofertas.html" class="nav-link">🔥 Ofertas</a>
+        <a href="contato.html" class="nav-link">📍 Contato</a>
+      </nav>
+
+      <button class="cart-btn" aria-label="Carrinho de compras">
+        🛒
+        <span class="cart-count" style="display: none;">0</span>
+      </button>
+
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <nav class="nav-mobile">
+      <a href="index.html" class="nav-link active">🏠 Início</a>
+      <a href="produtos.html" class="nav-link">📦 Produtos</a>
+      <a href="ofertas.html" class="nav-link">🔥 Ofertas</a>
+      <a href="contato.html" class="nav-link">📍 Contato</a>
+    </nav>
+  </header>
+
+  <!-- Carrinho Sidebar -->
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3>🛒 Meu Carrinho</h3>
+      <button class="cart-close modal-close" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span class="cart-total-label">Total:</span>
+        <span class="cart-total-valor">R$ 0,00</span>
+      </div>
+      <div class="cart-acoes">
+        <button class="btn btn-whatsapp btn-full" onclick="enviarPedidoWhatsApp()">
+          💬 Enviar Pedido pelo WhatsApp
+        </button>
+        <button class="btn btn-ghost btn-full" onclick="fecharCarrinhoSidebar()">
+          Continuar Comprando
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content animate-fade-in">
+          <h1>Tudo o que você precisa, <span style="color: var(--cor-secundaria);">perto de você!</span></h1>
+          <p>Produtos frescos, preços justos e entrega rápida no conforto da sua casa. Faça seu pedido pelo WhatsApp!</p>
+          <div class="hero-botoes">
+            <a href="produtos.html" class="hero-btn-primary">📦 Ver Produtos</a>
+            <a href="https://wa.me/5511999999999" target="_blank" class="hero-btn-secondary">💬 Falar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorias -->
+    <section class="section categorias-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>🗂️ Categorias</h2>
+          <p>Encontre o que você precisa de forma rápida e fácil</p>
+        </div>
+        <div class="categorias-grid" id="categorias-grid">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Ofertas -->
+    <section class="section ofertas-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>🔥 Ofertas da Semana</h2>
+          <p>Aproveite nossas promoções com preços imperdíveis</p>
+        </div>
+        <div class="produtos-grid" id="ofertas-grid">
+          <!-- Preenchido via JS -->
+        </div>
+        <div style="text-align: center; margin-top: var(--espaco-8);">
+          <a href="ofertas.html" class="btn btn-primary btn-lg">Ver Todas as Ofertas →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destaques -->
+    <section class="section destaques-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>✨ Por que escolher o Mercado do Bairro?</h2>
+        </div>
+        <div class="destaques-grid">
+          <div class="destaques-card animate-on-scroll">
+            <div class="destaques-card-icone">🚀</div>
+            <h3>Entrega Rápida</h3>
+            <p>Receba seus produtos em até 60 minutos na sua casa</p>
+          </div>
+          <div class="destaques-card animate-on-scroll">
+            <div class="destaques-card-icone">💰</div>
+            <h3>Preços Justos</h3>
+            <p>Ofertas especiais toda semana para economizar</p>
+          </div>
+          <div class="destaques-card animate-on-scroll">
+            <div class="destaques-card-icone">🥬</div>
+            <h3>Produtos Frescos</h3>
+            <p>Seleção cuidadosa dos melhores produtos do dia</p>
+          </div>
+          <div class="destaques-card animate-on-scroll">
+            <div class="destaques-card-icone">💳</div>
+            <h3>Pagamento Fácil</h3>
+            <p>Dinheiro, cartão, PIX. Você escolhe!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner de Entrega -->
+    <section class="section" style="background-color: var(--cor-fundo);">
+      <div class="container">
+        <div class="entrega-banner animate-on-scroll">
+          <div class="entrega-banner-conteudo">
+            <h3>🛵 Delivery Rápido</h3>
+            <p>Peça pelo WhatsApp e receba em casa com segurança e rapidez. Taxa de entrega a partir de R$ 5,00.</p>
+            <a href="https://wa.me/5511999999999" target="_blank" class="btn btn-lg" style="background: white; color: var(--cor-primaria); font-weight: bold;">
+              Fazer Pedido Agora
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="section">
+      <div class="container">
+        <div class="sobre-grid">
+          <div class="sobre-imagem animate-on-scroll">
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&h=400&fit=crop" alt="Interior do Mercado do Bairro" loading="lazy">
+          </div>
+          <div class="sobre-conteudo">
+            <h2>Sobre o Mercado do Bairro</h2>
+            <p>Há mais de 10 anos servindo nossa comunidade com produtos de qualidade, atendimento personalizado e preços justos. Nosso compromisso é levar o melhor até você.</p>
+            <div class="sobre-vantagens">
+              <div class="sobre-vantagem">
+                <div class="sobre-vantagem-icone">🏪</div>
+                <div class="sobre-vantagem-texto">
+                  <h4>Atendimento Local</h4>
+                  <p>Conhecemos nossos clientes de verdade</p>
+                </div>
+              </div>
+              <div class="sobre-vantagem">
+                <div class="sobre-vantagem-icone">📅</div>
+                <div class="sobre-vantagem-texto">
+                  <h4>Aberto Toda Semana</h4>
+                  <p>De segunda a domingo para atender você</p>
+                </div>
+              </div>
+              <div class="sobre-vantagem">
+                <div class="sobre-vantagem-icone">🤝</div>
+                <div class="sobre-vantagem-texto">
+                  <h4>Confiança</h4>
+                  <p>Relacionamento de verdade com a comunidade</p>
+                </div>
+              </div>
+              <div class="sobre-vantagem">
+                <div class="sobre-vantagem-icone">⭐</div>
+                <div class="sobre-vantagem-texto">
+                  <h4>Qualidade</h4>
+                  <p>Produtos selecionados com cuidado</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>🛒 Mercado do Bairro</h4>
+          <p>Seu mini mercado de confiança. Produtos frescos, preços justos e atendimento de qualidade.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Links Rápidos</h4>
+          <p><a href="index.html">🏠 Início</a></p>
+          <p><a href="produtos.html">📦 Produtos</a></p>
+          <p><a href="ofertas.html">🔥 Ofertas</a></p>
+          <p><a href="contato.html">📍 Contato</a></p>
+        </div>
+        <div class="footer-section">
+          <h4>Contato</h4>
+          <p class="footer-icon">📍 Rua das Flores, 123 - Centro</p>
+          <p class="footer-icon">📞 (11) 3333-4444</p>
+          <p class="footer-icon">💬 (11) 99999-9999</p>
+          <p class="footer-icon">✉️ contato@mercadodobairro.com.br</p>
+        </div>
+        <div class="footer-section">
+          <h4>Horário</h4>
+          <p>Segunda a Sábado: 7h às 21h</p>
+          <p>Domingo: 8h às 14h</p>
+          <p style="margin-top: var(--espaco-4);">
+            <a href="https://wa.me/5511999999999" target="_blank" class="btn btn-whatsapp btn-sm">💬 WhatsApp</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Mercado do Bairro. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+  // Inicialização específica da página inicial
+  function inicializarPaginaHome() {
+    renderizarCategoriasHome();
+    renderizarOfertasHome();
+  }
+
+  function renderizarCategoriasHome() {
+    const container = document.getElementById('categorias-grid');
+    if (!container || !AppState.dados) return;
+
+    container.innerHTML = AppState.dados.categorias.map(cat => `
+      <a href="produtos.html?categoria=${cat.id}" class="card-categoria animate-on-scroll">
+        <div class="card-categoria-icone" style="background: ${cat.cor}20; color: ${cat.cor};">${cat.icone}</div>
+        <span class="card-categoria-nome">${cat.nome}</span>
+      </a>
+    `).join('');
+
+    setTimeout(() => MiniMercadoUtils.animarAoScroll(), 100);
+  }
+
+  function renderizarOfertasHome() {
+    const container = document.getElementById('ofertas-grid');
+    if (!container || !AppState.dados) return;
+
+    const ofertas = AppState.dados.produtos
+      .filter(p => p.emOferta && p.disponivel)
+      .slice(0, 4);
+
+    container.innerHTML = ofertas.map(produto => criarCardProduto(produto)).join('');
+
+    setTimeout(() => MiniMercadoUtils.animarAoScroll(), 100);
+  }
+  </script>
+
+</body>
+</html>

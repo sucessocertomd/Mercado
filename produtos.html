@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos - Mercado do Bairro</title>
+  <meta name="description" content="Catálogo completo de produtos do Mercado do Bairro. Encontre bebidas, frios, limpeza, mercearia e muito mais.">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page-produtos">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🛒</div>
+        <span class="logo-text">Mercado<span>doBairro</span></span>
+      </a>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+      </div>
+
+      <nav class="nav-desktop">
+        <a href="index.html" class="nav-link">🏠 Início</a>
+        <a href="produtos.html" class="nav-link active">📦 Produtos</a>
+        <a href="ofertas.html" class="nav-link">🔥 Ofertas</a>
+        <a href="contato.html" class="nav-link">📍 Contato</a>
+      </nav>
+
+      <button class="cart-btn" aria-label="Carrinho de compras">
+        🛒
+        <span class="cart-count" style="display: none;">0</span>
+      </button>
+
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="nav-mobile">
+      <a href="index.html" class="nav-link">🏠 Início</a>
+      <a href="produtos.html" class="nav-link active">📦 Produtos</a>
+      <a href="ofertas.html" class="nav-link">🔥 Ofertas</a>
+      <a href="contato.html" class="nav-link">📍 Contato</a>
+    </nav>
+  </header>
+
+  <!-- Carrinho Sidebar -->
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3>🛒 Meu Carrinho</h3>
+      <button class="cart-close modal-close" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span class="cart-total-label">Total:</span>
+        <span class="cart-total-valor">R$ 0,00</span>
+      </div>
+      <div class="cart-acoes">
+        <button class="btn btn-whatsapp btn-full" onclick="enviarPedidoWhatsApp()">
+          💬 Enviar Pedido pelo WhatsApp
+        </button>
+        <button class="btn btn-ghost btn-full" onclick="fecharCarrinhoSidebar()">
+          Continuar Comprando
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="container">
+      <div style="margin-bottom: var(--espaco-6);">
+        <h1>📦 Nossos Produtos</h1>
+        <p style="color: var(--cor-texto-secundario);">Encontre tudo o que você precisa para o seu dia a dia</p>
+      </div>
+
+      <button class="filtros-toggle">🔽 Mostrar Filtros</button>
+
+      <div class="produtos-layout">
+        <!-- Sidebar de Filtros -->
+        <aside class="produtos-sidebar">
+          <div class="filtros">
+            <div class="filtros-header">
+              <span class="filtros-titulo">🔍 Filtros</span>
+              <button class="filtros-limpar">Limpar</button>
+            </div>
+
+            <div class="filtro-grupo">
+              <div class="filtro-grupo-titulo">Busca</div>
+              <input type="text" class="form-input filtro-busca" placeholder="Nome do produto...">
+            </div>
+
+            <div class="filtro-grupo">
+              <div class="filtro-grupo-titulo">Categorias</div>
+              <div class="filtro-opcoes filtro-categorias">
+                <!-- Preenchido via JS -->
+              </div>
+            </div>
+
+            <div class="filtro-grupo">
+              <div class="filtro-grupo-titulo">Faixa de Preço</div>
+              <div style="display: flex; gap: var(--espaco-2); align-items: center;">
+                <input type="number" class="form-input filtro-preco-min" placeholder="Min" min="0" step="0.01">
+                <span>até</span>
+                <input type="number" class="form-input filtro-preco-max" placeholder="Max" min="0" step="0.01">
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Grid de Produtos -->
+        <div>
+          <div class="produtos-header">
+            <span class="produtos-contagem">Carregando...</span>
+            <div class="produtos-ordenar">
+              <label for="ordenar">Ordenar:</label>
+              <select id="ordenar" class="form-select produtos-ordenar-select" style="width: auto; min-width: 160px;">
+                <option value="nome">Nome A-Z</option>
+                <option value="preco-menor">Menor Preço</option>
+                <option value="preco-maior">Maior Preço</option>
+                <option value="destaque">Destaques</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="produtos-grid">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>🛒 Mercado do Bairro</h4>
+          <p>Seu mini mercado de confiança.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Links Rápidos</h4>
+          <p><a href="index.html">🏠 Início</a></p>
+          <p><a href="produtos.html">📦 Produtos</a></p>
+          <p><a href="ofertas.html">🔥 Ofertas</a></p>
+          <p><a href="contato.html">📍 Contato</a></p>
+        </div>
+        <div class="footer-section">
+          <h4>Contato</h4>
+          <p>📍 Rua das Flores, 123</p>
+          <p>📞 (11) 3333-4444</p>
+          <p>💬 (11) 99999-9999</p>
+        </div>
+        <div class="footer-section">
+          <h4>Horário</h4>
+          <p>Seg-Sáb: 7h às 21h</p>
+          <p>Dom: 8h às 14h</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Mercado do Bairro. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/produtos.js"></script>
+
+</body>
+</html>

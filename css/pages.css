@@ -1,0 +1,356 @@
+/* ============================================
+   MINI MERCADO - ESTILOS DE PÁGINAS
+   ============================================ */
+
+/* ==========================================
+   PÁGINA INICIAL (index.html)
+   ========================================== */
+
+/* Hero da página inicial */
+.page-home .hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+
+/* Seção de categorias */
+.categorias-section {
+  background-color: var(--cor-branco);
+}
+
+/* Seção de ofertas */
+.ofertas-section {
+  background: linear-gradient(180deg, var(--cor-fundo) 0%, var(--cor-branco) 100%);
+}
+
+.ofertas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--espaco-6);
+}
+
+/* Seção de destaques */
+.destaques-section {
+  background-color: var(--cor-branco);
+}
+
+.destaques-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaco-6);
+}
+
+.destaques-card {
+  background: linear-gradient(135deg, var(--cor-fundo), var(--cor-branco));
+  border-radius: var(--raio-xl);
+  padding: var(--espaco-8) var(--espaco-6);
+  text-align: center;
+  transition: all var(--transicao-normal);
+  border: 1px solid var(--cor-borda);
+}
+
+.destaques-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-lg);
+  border-color: var(--cor-primaria);
+}
+
+.destaques-card-icone {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-clara));
+  border-radius: var(--raio-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--espaco-4);
+  color: var(--cor-texto-branco);
+  font-size: var(--texto-3xl);
+}
+
+.destaques-card h3 {
+  font-size: var(--texto-lg);
+  margin-bottom: var(--espaco-2);
+}
+
+.destaques-card p {
+  font-size: var(--texto-sm);
+}
+
+/* Banner de entrega */
+.entrega-banner {
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-escura));
+  border-radius: var(--raio-xl);
+  padding: var(--espaco-10);
+  color: var(--cor-texto-branco);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-8);
+  position: relative;
+  overflow: hidden;
+}
+
+.entrega-banner::before {
+  content: '🛵';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 200px;
+  opacity: 0.1;
+}
+
+.entrega-banner-conteudo {
+  position: relative;
+  z-index: 1;
+}
+
+.entrega-banner h3 {
+  color: var(--cor-texto-branco);
+  font-size: var(--texto-2xl);
+  margin-bottom: var(--espaco-2);
+}
+
+.entrega-banner p {
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: var(--espaco-4);
+}
+
+/* ==========================================
+   PÁGINA DE PRODUTOS (produtos.html)
+   ========================================== */
+.page-produtos {
+  background-color: var(--cor-fundo);
+}
+
+.page-produtos .main {
+  padding-top: calc(var(--header-altura) + var(--espaco-6));
+}
+
+.produtos-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--espaco-8);
+  align-items: start;
+}
+
+.produtos-sidebar {
+  position: sticky;
+  top: calc(var(--header-altura) + var(--espaco-6));
+}
+
+/* Toggle de filtros mobile */
+.filtros-toggle {
+  display: none;
+  width: 100%;
+  padding: var(--espaco-3) var(--espaco-4);
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  font-weight: var(--fonte-semibold);
+  margin-bottom: var(--espaco-4);
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+}
+
+/* ==========================================
+   PÁGINA DE OFERTAS (ofertas.html)
+   ========================================== */
+.page-ofertas .hero {
+  background: linear-gradient(135deg, var(--cor-destaque), var(--cor-destaque-escura));
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+.page-ofertas .hero h1 {
+  color: var(--cor-texto-branco);
+}
+
+.page-ofertas .hero p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ofertas-contador {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: var(--espaco-2) var(--espaco-4);
+  border-radius: var(--raio-full);
+  font-size: var(--texto-sm);
+  margin-top: var(--espaco-4);
+}
+
+/* ==========================================
+   PÁGINA DE CONTATO (contato.html)
+   ========================================== */
+.page-contato .hero {
+  background: linear-gradient(135deg, var(--cor-info), #1e40af);
+  min-height: 35vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+.contato-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-12);
+  align-items: start;
+}
+
+.contato-formulario {
+  background-color: var(--cor-branco);
+  border-radius: var(--raio-xl);
+  padding: var(--espaco-8);
+  box-shadow: var(--sombra-card);
+}
+
+.contato-formulario h3 {
+  margin-bottom: var(--espaco-6);
+}
+
+.contato-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-6);
+}
+
+.horario-funcionamento {
+  background-color: var(--cor-branco);
+  border-radius: var(--raio-lg);
+  padding: var(--espaco-6);
+  box-shadow: var(--sombra-card);
+}
+
+.horario-funcionamento h4 {
+  margin-bottom: var(--espaco-4);
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.horario-item {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--espaco-2) 0;
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: var(--texto-sm);
+}
+
+.horario-item:last-child {
+  border-bottom: none;
+}
+
+.horario-item.dia-atual {
+  color: var(--cor-primaria);
+  font-weight: var(--fonte-semibold);
+}
+
+.horario-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: var(--espaco-2) var(--espaco-4);
+  border-radius: var(--raio-full);
+  font-size: var(--texto-sm);
+  font-weight: var(--fonte-semibold);
+}
+
+.horario-status.aberto {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--cor-sucesso);
+}
+
+.horario-status.fechado {
+  background-color: rgba(230, 57, 70, 0.1);
+  color: var(--cor-destaque);
+}
+
+/* ==========================================
+   PÁGINA ADMIN (admin.html)
+   ========================================== */
+.page-admin {
+  background-color: var(--cor-fundo);
+}
+
+.page-admin .main {
+  padding-top: 0;
+}
+
+/* ==========================================
+   RESPONSIVIDADE DAS PÁGINAS
+   ========================================== */
+@media (max-width: 1024px) {
+  .destaques-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .produtos-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .produtos-sidebar {
+    position: static;
+  }
+
+  .filtros-toggle {
+    display: flex;
+  }
+
+  .filtros {
+    display: none;
+  }
+
+  .filtros.active {
+    display: block;
+  }
+
+  .contato-layout {
+    grid-template-columns: 1fr;
+    gap: var(--espaco-8);
+  }
+}
+
+@media (max-width: 768px) {
+  .destaques-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ofertas-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-4);
+  }
+
+  .entrega-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--espaco-6);
+  }
+
+  .entrega-banner::before {
+    display: none;
+  }
+
+  .page-produtos .main {
+    padding-top: calc(var(--header-altura-mobile) + var(--espaco-4));
+  }
+
+  .contato-formulario {
+    padding: var(--espaco-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .ofertas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .destaques-card {
+    padding: var(--espaco-6) var(--espaco-4);
+  }
+}
